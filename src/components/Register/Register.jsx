@@ -1,9 +1,11 @@
-import { createUserWithEmailAndPassword } from 'firebase/auth';
-import React from 'react';
+import React, { use } from 'react';
 import { Link } from 'react-router';
-import { auth } from '../../firebase.init';
+import { AuthContext } from '../../../contexts/AuthContext';
 
 const Register = () => {
+    const {createUser}=use(AuthContext);
+   
+
 
     const handleRegister = (event) => {
         event.preventDefault();
@@ -12,14 +14,22 @@ const Register = () => {
         const password= event.target.password.value;
         console.log(name,email,password);
 
-        createUserWithEmailAndPassword(auth, email, password)
+        // createUserWithEmailAndPassword(auth, email, password)
+        // .then(result=>{
+        //     console.log(result);
+        // })
+        // .catch(error=>{
+        //     console.log(error);
+        // })
+
+        createUser(email,password)
         .then(result=>{
             console.log(result);
         })
         .catch(error=>{
             console.log(error);
         })
-
+        
 
         
     };
