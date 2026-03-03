@@ -1,11 +1,23 @@
 import React, { use, useContext } from 'react';
-import { NavLink } from 'react-router';
+import { Link, NavLink } from 'react-router';
 import { AuthContext } from '../../../contexts/AuthContext';
 
 const Navbar = () => {
 
-    const userInfo=use(AuthContext);
-    console.log('nzv',userInfo);
+    const {user,signOutUser}=use(AuthContext);
+    console.log('nzv',user);
+
+
+    const handleSignOut=()=>{
+        signOutUser()
+        .then(result=>{
+            console.log(result);
+            console.log('Sign out successful');
+        })
+        .catch(error=>{
+            console.log(error);
+        })
+    }
 
     const links=<>
     <li><NavLink to='/'>Home</NavLink></li>
@@ -34,7 +46,12 @@ const Navbar = () => {
           </ul>
         </div>
         <div className="navbar-end">
-          <a className="btn">Button</a>
+          {user ?
+         <>
+         <span>{user.email}</span>
+          <a onClick={handleSignOut} className="btn">Sign Out</a> 
+         </>
+          :<Link to="/login">Login</Link>}
         </div>
       </div>
     );
