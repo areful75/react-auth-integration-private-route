@@ -1,10 +1,13 @@
 import React, { use } from 'react';
-import { Link } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../../../contexts/AuthContext';
 
 const Login = () => {
 
     const {loginUser}=use(AuthContext);
+    const location=useLocation();
+    console.log('Login location',location);
+    const navigate=useNavigate();
    // console.log(loginUser); 
     const handleLogin = (event) => {
         event.preventDefault();
@@ -16,6 +19,7 @@ const Login = () => {
         .then(result=>{
             console.log(result);
             console.log('Login successful');
+            navigate(location.state ||'/');
         })
         .catch(error=>{
             console.log(error);
